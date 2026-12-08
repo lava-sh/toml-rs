@@ -1,5 +1,6 @@
 import platform
 import time
+import tomllib
 from collections.abc import Callable
 from importlib.metadata import version
 from pathlib import Path
@@ -12,7 +13,7 @@ import rtoml
 import toml
 import toml_rs
 import tomledit
-import tomli as tomllib
+import tomli
 import tomli_w
 import tomlkit
 import tomlrt
@@ -127,6 +128,7 @@ def run(run_count: int) -> None:
         "rtoml": lambda: rtoml.loads(data),
         "pytomlpp": lambda: pytomlpp.loads(data),
         "tomllib": lambda: tomllib.loads(data),
+        "tomli": lambda: tomli.loads(data),
         "toml": lambda: toml.loads(data),
         "tomledit": lambda: tomledit.loads(data),
         "tomlkit": lambda: tomlkit.parse(data),
