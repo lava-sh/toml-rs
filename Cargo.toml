@@ -16,7 +16,7 @@ pyo3 = {
 }
 num-bigint = "=0.4.8"
 memchr = "=2.8.4"
-rustc-hash = "=2.1.4"
+rustc-hash = "=2.1.5"
 smallvec = "=2.0.0-rc.2"
 bytecount = {
     version = "=0.6.9",
