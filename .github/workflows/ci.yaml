@@ -248,7 +248,7 @@ jobs:
 
   release-github:
     if: >-
-      ${{ 
+      ${{
         github.ref_type == 'tag' && 
         always() && needs.*.result == 'success' 
       }}
