@@ -132,7 +132,9 @@ jobs:
     if: >-
       ${{
           !contains(github.event.pull_request.labels.*.name, 'skip: wheels build') &&
-          always() && !failure() && !cancelled() 
+          always() &&
+          !contains(needs.*.result, 'failure') &&
+          !contains(needs.*.result, 'cancelled')
       }}
     needs: [ tests, tests-alpine, cargo-fmt, cargo-clippy, tools ]
     uses: $/.github/workflows/manylinux.yaml
@@ -141,7 +143,9 @@ jobs:
     if: >-
       ${{
           !contains(github.event.pull_request.labels.*.name, 'skip: wheels build') &&
-          always() && !failure() && !cancelled() 
+          always() &&
+          !contains(needs.*.result, 'failure') &&
+          !contains(needs.*.result, 'cancelled')
       }}
     needs: [ tests, tests-alpine, cargo-fmt, cargo-clippy, tools ]
     uses: $/.github/workflows/musllinux.yaml
@@ -150,7 +154,9 @@ jobs:
     if: >-
       ${{
           !contains(github.event.pull_request.labels.*.name, 'skip: wheels build') &&
-          always() && !failure() && !cancelled() 
+          always() &&
+          !contains(needs.*.result, 'failure') &&
+          !contains(needs.*.result, 'cancelled')
       }}
     needs: [ tests, tests-alpine, cargo-fmt, cargo-clippy, tools ]
     uses: $/.github/workflows/windows.yaml
@@ -159,7 +165,9 @@ jobs:
     if: >-
       ${{
           !contains(github.event.pull_request.labels.*.name, 'skip: wheels build') &&
-          always() && !failure() && !cancelled() 
+          always() &&
+          !contains(needs.*.result, 'failure') &&
+          !contains(needs.*.result, 'cancelled')
       }}
     needs: [ tests, tests-alpine, cargo-fmt, cargo-clippy, tools ]
     uses: $/.github/workflows/macos.yaml
@@ -168,7 +176,9 @@ jobs:
     if: >-
       ${{
           !contains(github.event.pull_request.labels.*.name, 'skip: wheels build') &&
-          always() && contains(needs.*.result, 'success')
+          always() &&
+          !contains(needs.*.result, 'failure') &&
+          !contains(needs.*.result, 'cancelled')
       }}
     needs: [ tests, tests-alpine, cargo-fmt, cargo-clippy, tools ]
     uses: $/.github/workflows/wasm.yaml
@@ -200,13 +210,9 @@ jobs:
     if: >-
       ${{
         !contains(github.event.pull_request.labels.*.name, 'skip: wheels build') &&
-          always() && 
-          needs.build-sdist.result == 'success' && 
-          needs.manylinux.result == 'success' && 
-          needs.musllinux.result == 'success' && 
-          needs.windows.result == 'success' && 
-          needs.macos.result == 'success' && 
-          needs.wasm.result == 'success' 
+        always() &&
+        !contains(needs.*.result, 'failure') &&
+        !contains(needs.*.result, 'cancelled')
       }}
 
     name: "Publish to PyPI"
@@ -249,8 +255,10 @@ jobs:
   release-github:
     if: >-
       ${{
-        github.ref_type == 'tag' && 
-        always() && needs.*.result == 'success' 
+        github.ref_type == 'tag' &&
+        always() &&
+        !contains(needs.*.result, 'failure') &&
+        !contains(needs.*.result, 'cancelled')
       }}
 
     name: "Publish to GitHub Release"
