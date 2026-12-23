@@ -22,7 +22,7 @@ env:
   FORCE_COLOR: "1"
   CARGO_TERM_COLOR: always
   #
-  __skip_tests: &skip_tests >- 
+  __skip_tests: &skip_tests >-
     ${{ !contains(github.event.pull_request.labels.*.name, 'skip: tests') }}
   __skip_lints: &skip_lints >-
     ${{ !contains(github.event.pull_request.labels.*.name, 'skip: lints') }}
@@ -129,64 +129,50 @@ jobs:
     uses: $/.github/workflows/tests.yaml
 
   manylinux:
-    if: >-
-      ${{
-          !contains(github.event.pull_request.labels.*.name, 'skip: wheels build') &&
-          always() &&
-          !contains(needs.*.result, 'failure') &&
-          !contains(needs.*.result, 'cancelled')
-      }}
+    if: |
+      !contains(github.event.pull_request.labels.*.name, 'skip: wheels build') &&
+      always() && !failure() && !cancelled()
+
     needs: [ tests, tests-alpine, cargo-fmt, cargo-clippy, tools ]
     uses: $/.github/workflows/manylinux.yaml
 
   musllinux:
-    if: >-
-      ${{
-          !contains(github.event.pull_request.labels.*.name, 'skip: wheels build') &&
-          always() &&
-          !contains(needs.*.result, 'failure') &&
-          !contains(needs.*.result, 'cancelled')
-      }}
+    if: |
+      !contains(github.event.pull_request.labels.*.name, 'skip: wheels build') &&
+      always() && !failure() && !cancelled()
+
     needs: [ tests, tests-alpine, cargo-fmt, cargo-clippy, tools ]
     uses: $/.github/workflows/musllinux.yaml
 
   windows:
-    if: >-
-      ${{
-          !contains(github.event.pull_request.labels.*.name, 'skip: wheels build') &&
-          always() &&
-          !contains(needs.*.result, 'failure') &&
-          !contains(needs.*.result, 'cancelled')
-      }}
+    if: |
+      !contains(github.event.pull_request.labels.*.name, 'skip: wheels build') &&
+      always() && !failure() && !cancelled()
+
     needs: [ tests, tests-alpine, cargo-fmt, cargo-clippy, tools ]
     uses: $/.github/workflows/windows.yaml
 
   macos:
-    if: >-
-      ${{
-          !contains(github.event.pull_request.labels.*.name, 'skip: wheels build') &&
-          always() &&
-          !contains(needs.*.result, 'failure') &&
-          !contains(needs.*.result, 'cancelled')
-      }}
+    if: |
+      !contains(github.event.pull_request.labels.*.name, 'skip: wheels build') &&
+      always() && !failure() && !cancelled()
+
     needs: [ tests, tests-alpine, cargo-fmt, cargo-clippy, tools ]
     uses: $/.github/workflows/macos.yaml
 
   wasm:
-    if: >-
-      ${{
-          !contains(github.event.pull_request.labels.*.name, 'skip: wheels build') &&
-          always() &&
-          !contains(needs.*.result, 'failure') &&
-          !contains(needs.*.result, 'cancelled')
-      }}
+    if: |
+      !contains(github.event.pull_request.labels.*.name, 'skip: wheels build') &&
+      always() && !failure() && !cancelled()
+
     needs: [ tests, tests-alpine, cargo-fmt, cargo-clippy, tools ]
     uses: $/.github/workflows/wasm.yaml
 
   build-sdist:
     name: "build sdist"
-    if: >-
-      ${{ !contains(github.event.pull_request.labels.*.name, 'skip: wheels build') }}
+    if: |
+      !contains(github.event.pull_request.labels.*.name, 'skip: wheels build')
+
     runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -207,13 +193,9 @@ jobs:
 
   release-pypi:
     # if the python wheel build jobs are skipped, there are no artifacts to validate
-    if: >-
-      ${{
-        !contains(github.event.pull_request.labels.*.name, 'skip: wheels build') &&
-        always() &&
-        !contains(needs.*.result, 'failure') &&
-        !contains(needs.*.result, 'cancelled')
-      }}
+    if: |
+      !contains(github.event.pull_request.labels.*.name, 'skip: wheels build') &&
+      always() && !failure() && !cancelled()
 
     name: "Publish to PyPI"
     runs-on: ubuntu-26.04
@@ -253,13 +235,9 @@ jobs:
         run: uv publish --trusted-publishing=always 'wheels-*/*'
 
   release-github:
-    if: >-
-      ${{
-        github.ref_type == 'tag' &&
-        always() &&
-        !contains(needs.*.result, 'failure') &&
-        !contains(needs.*.result, 'cancelled')
-      }}
+    if: |
+      github.ref_type == 'tag' &&
+      always() && !failure() && !cancelled()
 
     name: "Publish to GitHub Release"
     runs-on: ubuntu-26.04
