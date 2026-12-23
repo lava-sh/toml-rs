@@ -168,7 +168,7 @@ jobs:
     if: >-
       ${{
           !contains(github.event.pull_request.labels.*.name, 'skip: wheels build') &&
-          always() && needs.*.result == 'success'
+          always() && contains(needs.*.result, 'success')
       }}
     needs: [ tests, tests-alpine, cargo-fmt, cargo-clippy, tools ]
     uses: $/.github/workflows/wasm.yaml
