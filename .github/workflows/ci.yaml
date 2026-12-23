@@ -200,7 +200,13 @@ jobs:
     if: >-
       ${{
         !contains(github.event.pull_request.labels.*.name, 'skip: wheels build') &&
-        always() && !failure() && !cancelled()
+          always() && 
+          needs.build-sdist.result == 'success' && 
+          needs.manylinux.result == 'success' && 
+          needs.musllinux.result == 'success' && 
+          needs.windows.result == 'success' && 
+          needs.macos.result == 'success' && 
+          needs.wasm.result == 'success' 
       }}
 
     name: "Publish to PyPI"
@@ -242,9 +248,9 @@ jobs:
 
   release-github:
     if: >-
-      ${{
-        github.ref_type == 'tag' &&
-        always() && !failure() && !cancelled()
+      ${{ 
+        github.ref_type == 'tag' && 
+        always() && needs.*.result == 'success' 
       }}
 
     name: "Publish to GitHub Release"
