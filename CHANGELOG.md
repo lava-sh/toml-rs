@@ -6,7 +6,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0).
 
 ## [Unreleased] - ReleaseDate
 
+## [0.4.5] - 23.12.2026
+
+### Bug Fixes
+
+- Fix panic when parsing a standard table header without a key.
+
 ## [0.4.4] - 23.11.2026
+
+### Bug Fixes
+
 - Enforce a maximum nesting depth (240) in the parser; deeper documents now yield `TOMLDecodeError` instead of a stack overflow (`SIGSEGV`).
   ([#332][gh-pull-332] by [@chirizxc][gh-chirizxc], reported by [@tomerblum][gh-tomerblum] via email)
 
@@ -91,8 +100,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0).
 
 [site-toml]: https://toml.io/en
 
-[Unreleased]: https://github.com/lava-sh/toml-rs/compare/0.4.4...HEAD
+[Unreleased]: https://github.com/lava-sh/toml-rs/compare/0.4.5...HEAD
 
+[0.4.5]: https://github.com/lava-sh/toml-rs/compare/0.4.4...0.4.5
 [0.4.4]: https://github.com/lava-sh/toml-rs/compare/0.4.3...0.4.4
 [0.4.3]: https://github.com/lava-sh/toml-rs/compare/0.4.2...0.4.3
 [0.4.2]: https://github.com/lava-sh/toml-rs/compare/0.4.1...0.4.2

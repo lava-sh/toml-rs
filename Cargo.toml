@@ -1,6 +1,6 @@
 [package]
 name = "toml-rs"
-version = "0.4.4"
+version = "0.4.5"
 edition = "2024"
 license = "Unlicense"
 repository = "https://github.com/lava-sh/toml-rs"
@@ -68,7 +68,7 @@ toml_edit_v1 = {
 ##############################################################
 toml = {
     git = "https://github.com/lava-sh/toml",
-    rev = "93ac809806facf180b95d9c04b6ed6a1e937b460",
+    rev = "542043d3f708149773bd2415779a6a839b9f0fb8",
     features = [
         "fast_hash", # uses `foldhash`
         "unbounded", # disables default recursion limit
@@ -77,7 +77,7 @@ toml = {
 }
 toml_parser = {
     git = "https://github.com/lava-sh/toml",
-    rev = "93ac809806facf180b95d9c04b6ed6a1e937b460",
+    rev = "542043d3f708149773bd2415779a6a839b9f0fb8",
     features = [
         "std",
         "simd",
@@ -86,7 +86,7 @@ toml_parser = {
 }
 toml_edit = {
     git = "https://github.com/lava-sh/toml",
-    rev = "93ac809806facf180b95d9c04b6ed6a1e937b460",
+    rev = "542043d3f708149773bd2415779a6a839b9f0fb8",
     features = [
         "serde",
         "unbounded",
@@ -97,7 +97,7 @@ toml_edit = {
 [target.'cfg(not(any(target_os = "macos", target_os = "windows")))'.dependencies]
 mimalloc = {
     optional = true,
-    tag = "v3.7.2",
+    tag = "v3.7.3",
     git = "https://github.com/microsoft/mimalloc.git",
     features = [
         "override",
@@ -108,7 +108,7 @@ mimalloc = {
 [target.'cfg(target_os = "macos")'.dependencies]
 mimalloc = {
     optional = true,
-    tag = "v3.7.2",
+    tag = "v3.7.3",
     git = "https://github.com/microsoft/mimalloc.git",
     # See: https://github.com/lava-sh/toml-rs/issues/229
     #
@@ -121,7 +121,7 @@ mimalloc = {
 [target.'cfg(target_os = "windows")'.dependencies]
 mimalloc = {
     optional = true,
-    tag = "v3.7.2",
+    tag = "v3.7.3",
     git = "https://github.com/microsoft/mimalloc.git",
     features = [],
 }
